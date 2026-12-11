@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GigaCodeAgentSettings">
+    <option name="autoApprovedCommands">
+      <list>
+        <Execute>
+          <option name="pattern" value="pytest -q &quot;C:/Users/Home/OneDrive/Рабочий стол/miniwiki/tests/test_users_web.py&quot; -v" />
+        </Execute>
+        <Execute>
+          <option name="pattern" value="ruff check *" />
+        </Execute>
+      </list>
+    </option>
+    <option name="autoApprovedReads">
+      <list>
+        <Read>
+          <option name="pattern" value="/home/user/*" />
+        </Read>
+      </list>
+    </option>
+  </component>
+</project>

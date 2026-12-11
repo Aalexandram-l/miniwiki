@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Поиск — MiniWiki{% endblock %}
+{% block content %}
+<h1>Поиск{% if q %}: «{{ q }}»{% endif %}{% if tag %} · тег #{{ tag }}{% endif %}</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if results %}
+<ul class="results">
+  {% for r in results %}
+  <li>
+    <a href="{{ r.path }}">{{ r.title }}</a> <code>{{ r.path }}</code>
+    {% for t in r.tags %}<a class="tag" href="/_/search?tag={{ t|urlencode }}">#{{ t }}</a>{% endfor %}
+    {% if r.snippet %}<div class="snippet">{{ r.snippet }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">Ничего не найдено.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Вход — MiniWiki{% endblock %}
+{% block content %}
+
+<style>
+/* Растягиваем общий контейнер */
+body:has(.login-page) .layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Убираем ограничения основного блока */
+body:has(.login-page) .layout > main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Центрирование */
+.login-page {
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 30px;
+}
+
+/* Форма + картинка */
+.login-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+}
+
+/* Форма */
+.login-form {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.login-form form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Изображение */
+.login-image img {
+    width: 320px;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Мобильная версия */
+@media (max-width: 700px) {
+    .login-page {
+        min-height: auto;
+    }
+
+    .login-row {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .login-image img {
+        width: 230px;
+        height: 350px;
+    }
+}
+</style>
+
+<div class="login-page">
+    <div class="login-row">
+
+        <div class="login-form">
+            <h1>Вход</h1>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="post" action="/login">
+                <label>
+                    Имя пользователя
+                    <input name="username" required autofocus>
+                </label>
+
+                <label>
+                    Пароль
+                    <input name="password" type="password" required>
+                </label>
+
+                <button type="submit">Войти</button>
+            </form>
+        </div>
+
+        <div class="login-image">
+            <img src="/static/Барс.jpg" alt="Барс">
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

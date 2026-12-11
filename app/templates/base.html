@@ -1,0 +1,48 @@
+{% macro render_tree(nodes) %}
+<ul class="tree">
+  {% for n in nodes %}
+  <li>
+    {% if n.exists %}<a href="{{ n.path }}">{{ n.title }}</a>{% else %}<span class="folder">{{ n.name }}/</span>{% endif %}
+    {% if n.children %}{{ render_tree(n.children) }}{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro -%}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MiniWiki{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@1.9.12/dist/htmx.min.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">MiniWiki</a>
+  {% if user %}
+  <form class="search" action="/_/search" method="get">
+    <input type="search" name="q" placeholder="Поиск по заголовку и тексту" value="{{ q or '' }}" maxlength="200">
+    <button type="submit">Найти</button>
+  </form>
+  <nav>
+    {% if user.role in ('admin', 'editor') %}<a href="/_/new">Новая страница</a>{% endif %}
+    {% if user.role == 'admin' %}<a href="/_/export">Экспорт .md</a>{% endif %}
+    {% if user.role == 'admin' %}<a href="/_/users">Пользователи</a>{% endif %}
+    <a href="/api/docs">API</a>
+    <span class="who">{{ user.username }} ({{ user.role }})</span>
+    <form action="/logout" method="post" class="inline"><button type="submit">Выйти</button></form>
+  </nav>
+  {% endif %}
+</header>
+<div class="layout">
+  {% if user %}
+  <aside>
+    <h2>Страницы</h2>
+    {% if tree %}{{ render_tree(tree) }}{% else %}<p class="muted">Пока нет страниц</p>{% endif %}
+  </aside>
+  {% endif %}
+  <main>{% block content %}{% endblock %}</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Пользователи — MiniWiki{% endblock %}
+{% block content %}
+<h1>Пользователи</h1>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<div class="split">
+  <!-- Форма создания -->
+  <div class="narrow">
+    <h2>Создать пользователя</h2>
+    <form method="post" action="/_/users">
+      <label>Имя пользователя
+        <input name="username" value="{{ form.username if form else '' }}" placeholder="ivanov" required minlength="3" maxlength="50">
+      </label>
+      <label>Пароль
+        <input name="password" type="password" placeholder="минимум 8 символов" required minlength="8" maxlength="128">
+      </label>
+      <label>Роль
+        <select name="role">
+          <option value="reader" {% if (form and form.role == 'reader') %}selected{% endif %}>reader</option>
+          <option value="editor" {% if (form and form.role == 'editor') %}selected{% endif %}>editor</option>
+          <option value="admin" {% if (form and form.role == 'admin') %}selected{% endif %}>admin</option>
+        </select>
+      </label>
+      <button type="submit">Создать</button>
+    </form>
+  </div>
+
+  <!-- Таблица пользователей -->
+  <div>
+    <h2>Список пользователей</h2>
+    <table>
+      <tr><th>Имя</th><th>Роль</th><th>Действия</th></tr>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ u.role }}</td>
+        <td>
+          <form method="post" action="/_/users/{{ u.username }}/delete" class="inline"
+                onsubmit="return confirm('Удалить пользователя {{ u.username }}?')">
+            <button type="submit" class="danger">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

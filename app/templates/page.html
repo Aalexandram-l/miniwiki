@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — MiniWiki{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    <code>{{ page.path }}</code> · обновлено {{ page.updated_at }}
+    {% for t in page.tags %}<a class="tag" href="/_/search?tag={{ t|urlencode }}">#{{ t }}</a>{% endfor %}
+  </p>
+  {% if can_edit %}
+  <p class="actions">
+    <a href="/_/edit{{ page.path }}">Редактировать</a>
+    <a href="/_/new?parent={{ page.path|urlencode }}">Новая подстраница</a>
+    <form class="inline" method="post" action="/_/delete{{ page.path }}" onsubmit="return confirm('Удалить страницу?')">
+      <button type="submit" class="danger">Удалить</button>
+    </form>
+  </p>
+  {% endif %}
+  <div class="content">{{ html|safe }}</div> {# nosec: html получен только из render_markdown() #}
+</article>
+{% endblock %}

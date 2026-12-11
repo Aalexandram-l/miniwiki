@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>MiniWiki</h1>
+<p>Выберите страницу в дереве слева или воспользуйтесь поиском.</p>
+{% if tags %}
+<h2>Теги</h2>
+<p>{% for t in tags %}<a class="tag" href="/_/search?tag={{ t.tag|urlencode }}">#{{ t.tag }} ({{ t.count }})</a> {% endfor %}</p>
+{% endif %}
+{% endblock %}

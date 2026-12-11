@@ -1,0 +1,21 @@
+services:
+  wiki:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # значения берутся из окружения или файла .env; после двоеточия демо-значения для локального запуска
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me-0123456789abcdef}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+      DATABASE_PATH: /data/miniwiki.db
+    volumes:
+      - wikidata:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  wikidata:
